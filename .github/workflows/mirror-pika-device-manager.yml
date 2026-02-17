@@ -1,0 +1,15 @@
+# octocat/my-project [source repository]
+# .github/workflows/mirror.yml
+name: Mirror pika-device-manager
+on:
+  schedule:
+    - cron: "36 */6 * * *"
+  workflow_dispatch:
+jobs:
+  mirror1:
+    runs-on: ubuntu-latest
+    steps:
+      - run: git clone --bare https://git.pika-os.com/custom-gui-packages/pika-device-manager .
+      - run: git push --mirror "https://x:$GITHUB_TOKEN@github.com/PikaOS-Linux/pika-device-manager.git"
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
